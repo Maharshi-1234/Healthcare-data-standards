@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulseLearn | Admin — Learner Progress</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/home-dashboard.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="bg-light-custom">
+
+    <nav class="navbar navbar-expand-lg fixed-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="admin.html">
+                <span class="logo-icon"><i class="bi bi-heart-pulse-fill"></i></span>
+                <span class="logo-text">PulseLearn</span>
+                <span class="admin-chip">Admin</span>
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <span class="fw-semibold" id="adminNameLabel">Admin</span>
+                <a href="#" id="logoutBtn" class="btn btn-outline-dark btn-sm rounded-pill px-3"><i class="bi bi-box-arrow-right"></i> Log out</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="home-main">
+        <div class="container">
+
+            <section class="welcome-strip mt-section">
+                <div>
+                    <span class="hero-badge">Excelra Learning Repository</span>
+                    <h1>Learner Progress Overview</h1>
+                    <p>Track how learners on this device are progressing through the Healthcare Data Standards course — modules completed, XP, badges, and final assessment scores.</p>
+                </div>
+            </section>
+
+            <!-- Summary tiles -->
+            <div class="row g-3 mb-4" id="summaryTiles">
+                <div class="col-6 col-md-3">
+                    <div class="lms-card text-center">
+                        <h4 class="mb-0" id="statTotalLearners">0</h4>
+                        <small class="text-muted">Learners</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="lms-card text-center">
+                        <h4 class="mb-0" id="statAvgProgress">0%</h4>
+                        <small class="text-muted">Avg. Progress</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="lms-card text-center">
+                        <h4 class="mb-0" id="statCertified">0</h4>
+                        <small class="text-muted">Certified</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="lms-card text-center">
+                        <h4 class="mb-0" id="statAvgScore">—</h4>
+                        <small class="text-muted">Avg. Quiz Score</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lms-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0">Learners</h5>
+                    <small class="text-muted">Data is stored locally in this browser (no backend)</small>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle admin-table">
+                        <thead>
+                            <tr>
+                                <th>Learner</th>
+                                <th>Progress</th>
+                                <th>Modules</th>
+                                <th>XP</th>
+                                <th>Badges</th>
+                                <th>Quiz Score</th>
+                                <th>Status</th>
+                                <th>Last Activity</th>
+                            </tr>
+                        </thead>
+                        <tbody id="learnerTableBody">
+                            <!-- rows injected by js -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="emptyState" class="text-center text-muted py-5 d-none">
+                    <i class="bi bi-people fs-1 d-block mb-2"></i>
+                    No learners yet. Progress appears here once a learner signs in and starts the course on this device.
+                </div>
+            </div>
+
+            <p class="admin-note mt-3">
+                <i class="bi bi-info-circle"></i>
+                This is a static, no-backend demo: each browser/device keeps its own learner records in local storage. For a true cross-device admin view, this page would need a real backend.
+            </p>
+        </div>
+    </main>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        const session = requireAuth('admin');
+        if (session) {
+            document.getElementById('adminNameLabel').textContent = session.name;
+            document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                logout();
+            });
+            renderLearnerTable();
+        }
+
+        function renderLearnerTable() {
+            const directory = getLearnerDirectory();
+            const usernames = Object.keys(directory);
+            const tbody = document.getElementById('learnerTableBody');
+            const emptyState = document.getElementById('emptyState');
+            const totalModules = 12;
+
+            if (usernames.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('d-none');
+                document.getElementById('statTotalLearners').textContent = '0';
+                document.getElementById('statAvgProgress').textContent = '0%';
+                document.getElementById('statCertified').textContent = '0';
+                document.getElementById('statAvgScore').textContent = '—';
+                return;
+            }
+            emptyState.classList.add('d-none');
+
+            let progressSum = 0, scoreSum = 0, scoreCount = 0, certifiedCount = 0;
+
+            const rows = usernames.map((username) => {
+                const rec = directory[username];
+                const completed = (rec.completedModules || []).length;
+                const pct = Math.round((completed / totalModules) * 100);
+                const certified = (rec.score || 0) >= 80;
+                progressSum += pct;
+                if (rec.score) { scoreSum += rec.score; scoreCount++; }
+                if (certified) certifiedCount++;
+
+                const statusBadge = certified
+                    ? '<span class="badge bg-success">Certified</span>'
+                    : (completed === totalModules ? '<span class="badge bg-warning text-dark">Awaiting Quiz</span>' : '<span class="badge bg-secondary">In Progress</span>');
+
+                const lastActive = rec.updatedAt ? new Date(rec.updatedAt).toLocaleString() : '—';
+
+                return `
+                    <tr>
+                        <td>
+                            <div class="fw-semibold">${rec.name || username}</div>
+                            <small class="text-muted">@${username}</small>
+                        </td>
+                        <td style="min-width:140px;">
+                            <div class="progress" style="height:6px;">
+                                <div class="progress-bar" style="width:${pct}%"></div>
+                            </div>
+                            <small class="text-muted">${pct}%</small>
+                        </td>
+                        <td>${completed}/${totalModules}</td>
+                        <td>${rec.xp || 0}</td>
+                        <td>${rec.badges || 0}</td>
+                        <td>${rec.score ? rec.score + '%' : 'Not taken'}</td>
+                        <td>${statusBadge}</td>
+                        <td><small class="text-muted">${lastActive}</small></td>
+                    </tr>
+                `;
+            }).join('');
+
+            tbody.innerHTML = rows;
+
+            document.getElementById('statTotalLearners').textContent = usernames.length;
+            document.getElementById('statAvgProgress').textContent = `${Math.round(progressSum / usernames.length)}%`;
+            document.getElementById('statCertified').textContent = certifiedCount;
+            document.getElementById('statAvgScore').textContent = scoreCount ? `${Math.round(scoreSum / scoreCount)}%` : '—';
+        }
+    </script>
+<!-- Chatbot widget -->
+<script src="../js/chatbot.js"></script>
+</body>
+</html>

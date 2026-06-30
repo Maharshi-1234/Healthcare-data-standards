@@ -1,0 +1,31 @@
+=== PulseLearn — AI Narration Scripts ===
+Generate MP3 files from these scripts using ElevenLabs or TTSMaker.
+Save each as: module_1_narration.mp3, module_3_narration.mp3, etc.
+
+--- MODULE 1 NARRATION (module_1_narration.mp3) ---
+Welcome to PulseLearn — your interactive guide to Healthcare Data Standards.
+In today's data-driven world, the ability to collect, standardize, and exchange health information is fundamental to patient safety and research excellence.
+By the end of this course, you will understand why standards like HL7 FHIR, CDISC, and ALCOA Plus exist, how they work together, and how modern AI is transforming the way we manage healthcare data.
+Let's begin your learning journey.
+
+--- MODULE 3 NARRATION (module_3_narration.mp3) ---
+In Module 3, we explore the end-to-end healthcare data standardization process.
+Data begins its journey at the source — from Electronic Health Records, Electronic Data Capture systems, and laboratory information systems.
+It then flows through a series of critical steps: data collection, validation, cleaning, mapping to standards like CDISC SDTM, and finally, regulatory submission.
+Each stage has defined inputs, outputs, and quality checkpoints to ensure the data that reaches regulators is accurate, complete, and traceable.
+
+--- MODULE 7 NARRATION (module_7_narration.mp3) ---
+Module 7 covers the industry standards that underpin healthcare data integrity.
+CDISC provides the framework for clinical trial data — with SDTM for tabulation and ADaM for analysis.
+HL7 FHIR enables modern, API-based exchange of electronic health records.
+MedDRA and LOINC provide standardized terminologies for adverse events and laboratory observations.
+And ALCOA Plus — Attributable, Legible, Contemporaneous, Original, and Accurate — defines the gold standard for data integrity in regulated environments.
+Understanding these standards is essential for anyone working in life sciences data.
+
+--- MODULE 9 NARRATION (module_9_narration.mp3) ---
+Despite decades of progress, the healthcare data industry faces persistent challenges.
+Data quality issues — like the same drug name appearing in three different formats across sites — undermine the reliability of analysis.
+Regulatory compliance demands constant attention as FDA and EMA requirements evolve.
+Interoperability gaps trap valuable data in silos, even when standards are in place.
+And the explosion of genomic, real-world evidence, and wearable data is pushing legacy systems to their limits.
+Recognizing these challenges is the first step toward solving them.

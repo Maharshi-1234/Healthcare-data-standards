@@ -1,0 +1,59 @@
+.admin-chip {
+    background: rgba(37,99,235,.1);
+    color: var(--primary);
+    font-size: .7rem;
+    font-weight: 700;
+    padding: .15rem .55rem;
+    border-radius: 999px;
+    margin-left: .5rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.admin-table thead th {
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: var(--text-light);
+    border-bottom: 2px solid var(--border);
+}
+
+.admin-table td {
+    font-size: .9rem;
+}
+
+.admin-note {
+    font-size: .82rem;
+    color: var(--text-light);
+}
+
+.admin-table tbody tr {
+    transition: background 0.2s;
+    border-bottom: 1px solid #E2E8F0;
+}
+.admin-table tbody tr:hover {
+    background: #F8FAFC;
+}
+.admin-table .progress {
+    height: 8px;
+    border-radius: 20px;
+}
+.admin-table .progress-bar {
+    background: linear-gradient(90deg, #2563EB, #14B8A6);
+}
+
+.lms-card h4 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #1E293B, #2563EB);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@media (max-width: 576px) {
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    .container { padding-left: 16px; padding-right: 16px; }
+    .btn { padding: 10px 20px; font-size: 0.9rem; }
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulseLearn | Final Assessment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/quiz.css">
+    <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body class="bg-light-custom">
+    <nav class="navbar navbar-expand-lg fixed-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <span class="logo-icon"><i class="bi bi-heart-pulse-fill"></i></span>
+                <span class="logo-text">PulseLearn</span>
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <span class="fw-bold text-danger d-none d-md-inline"><i class="bi bi-shield-lock-fill"></i> Assessment Mode</span>
+                <a href="modules.html" class="btn btn-outline-dark btn-sm rounded-pill px-3">Review Modules</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="mt-section pt-5 mb-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="text-center mb-4">
+                        <span class="section-tag">FINAL CHECK</span>
+                        <h1 class="fw-bold">Final Assessment</h1>
+                        <p class="text-muted">Healthcare Data Standards. Score 80% or higher to unlock your certificate.</p>
+                    </div>
+                    <div class="mb-3 text-center">
+                        <span id="quizTimerDisplay" class="badge bg-warning text-dark px-3 py-2">03:00</span>
+                    </div>
+                    <div class="mb-4">
+                        <div class="progress progress-tall">
+                            <div id="quizProgressBar" class="progress-bar bg-success" style="width:0%"></div>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+
+        <div class="quiz-stat-card">
+
+            <i class="bi bi-question-circle-fill"></i>
+
+            <h5 id="questionCounter">
+
+                Question 1
+
+            </h5>
+
+            <small>Current Question</small>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="quiz-stat-card">
+
+            <i class="bi bi-lightning-charge-fill"></i>
+
+            <h5 id="liveScore">
+
+                0
+
+            </h5>
+
+            <small>Correct Answers</small>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="quiz-stat-card">
+
+            <i class="bi bi-award-fill"></i>
+
+            <h5>
+
+                80%
+
+            </h5>
+
+            <small>Passing Score</small>
+
+        </div>
+
+    </div>
+
+</div>
+                    <section class="shadow-card bg-white border quiz-panel">
+                        <div id="quizContainer">
+                            <div class="text-center py-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading Assessment...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="text-end mt-4">
+                        <button id="nextQuestionBtn" class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm" type="button" hidden>
+                            Next Question <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>requireAuth('user');</script>
+    <script src="../js/progress.js"></script>
+    <script src="../data/quiz-data.js"></script>
+    <script src="../js/quiz.js"></script>
+    <!-- Chatbot widget -->
+<script src="../js/chatbot.js"></script>
+</body>
+</html>

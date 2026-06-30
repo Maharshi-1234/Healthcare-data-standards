@@ -1,0 +1,82 @@
+[
+  {
+    "term": "HL7",
+    "definition": "Health Level Seven International - A non-profit organization that develops standards for the exchange, integration, sharing, and retrieval of electronic health information."
+  },
+  {
+    "term": "FHIR",
+    "definition": "Fast Healthcare Interoperability Resources - A modern, API-based standard for exchanging healthcare information between different systems using web technologies."
+  },
+  {
+    "term": "CDISC",
+    "definition": "Clinical Data Interchange Standards Consortium - A global organization that develops data standards for clinical research to streamline drug development and regulatory review."
+  },
+  {
+    "term": "SDTM",
+    "definition": "Study Data Tabulation Model - A CDISC standard that organizes clinical trial data into a standardized format for submission to regulatory agencies like the FDA."
+  },
+  {
+    "term": "ADaM",
+    "definition": "Analysis Data Model - A CDISC standard that provides a framework for creating analysis-ready datasets, enabling efficient statistical analysis of clinical trial data."
+  },
+  {
+    "term": "MedDRA",
+    "definition": "Medical Dictionary for Regulatory Activities - A standardized medical terminology used to classify and code adverse events and medical conditions in clinical trials."
+  },
+  {
+    "term": "LOINC",
+    "definition": "Logical Observation Identifiers Names and Codes - A universal standard for identifying medical laboratory observations, such as blood glucose levels or hemoglobin counts."
+  },
+  {
+    "term": "SNOMED CT",
+    "definition": "Systematized Nomenclature of Medicine - Clinical Terms - A comprehensive clinical terminology used to represent patient health information in electronic health records."
+  },
+  {
+    "term": "ALCOA+",
+    "definition": "A framework for ensuring data integrity: Attributable, Legible, Contemporaneous, Original, Accurate + Complete, Consistent, Enduring, Available."
+  },
+  {
+    "term": "GxP",
+    "definition": "Good Practice regulations - A set of quality guidelines including GLP (Good Laboratory Practice), GCP (Good Clinical Practice), GMP (Good Manufacturing Practice), and GDP (Good Distribution Practice)."
+  },
+  {
+    "term": "21 CFR Part 11",
+    "definition": "A regulation by the FDA that defines the criteria for electronic records and electronic signatures to be considered trustworthy, reliable, and legally equivalent to paper records."
+  },
+  {
+    "term": "EDC",
+    "definition": "Electronic Data Capture - A computerized system designed for collecting clinical trial data electronically, replacing traditional paper case report forms."
+  },
+  {
+    "term": "CTMS",
+    "definition": "Clinical Trial Management System - A software platform that manages the operational aspects of clinical trials, including site management, patient enrollment, and document tracking."
+  },
+  {
+    "term": "LIMS",
+    "definition": "Laboratory Information Management System - A software system that tracks and manages samples, test results, and workflows in a laboratory environment."
+  },
+  {
+    "term": "EHR",
+    "definition": "Electronic Health Record - A digital record of a patient's health information that can be shared across different healthcare providers."
+  },
+  {
+    "term": "EMR",
+    "definition": "Electronic Medical Record - A digital version of a patient's medical chart that is typically restricted to a single medical practice or healthcare facility."
+  },
+  {
+    "term": "XML",
+    "definition": "Extensible Markup Language - A flexible text format used to represent structured data, commonly used for data exchange between different healthcare systems."
+  },
+  {
+    "term": "JSON",
+    "definition": "JavaScript Object Notation - A lightweight data interchange format that is easy for humans to read and write, and easy for machines to parse and generate, often used in APIs."
+  },
+  {
+    "term": "XPT",
+    "definition": "SAS Transport Format - A file format used to exchange SAS datasets, commonly required by the FDA for clinical trial data submissions."
+  },
+  {
+    "term": "API",
+    "definition": "Application Programming Interface - A set of protocols that allow different software applications to communicate with each other, enabling system integration."
+  }
+]
